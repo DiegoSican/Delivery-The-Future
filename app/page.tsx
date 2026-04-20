@@ -1,7 +1,7 @@
-import { TraderPulseDashboard } from "@/components/TraderPulseDashboard";
+import App from "../App";
 
 export function Page() {
-  return <TraderPulseDashboard />;
+  return <App />;
 }
 
 export default Page;
