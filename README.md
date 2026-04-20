@@ -27,3 +27,28 @@ components/
 lib/
 tests/
 backend/
+## Architecture Evidence
+
+- Frontend: Next.js at the repository root.
+- Backend: FastAPI inside the ackend/ directory.
+- Decoupled architecture: the UI and backend API are separated.
+- Secrets management: configuration is handled with .env.local for frontend and ackend/.env / ackend/.env.example for backend variables.
+- Deployment targets: Vercel for the frontend and Cloud Run for the backend.
+- Containerization: ackend/Dockerfile is included.
+- Gamification features implemented in the dashboard:
+  - XP
+  - level display
+  - badges
+  - progress bar
+  - interactive refresh button
+
+## Key Files
+
+- App.tsx
+- src/App.tsx
+- pp/page.tsx
+- ackend/app/main.py
+- ackend/Dockerfile
+- .env.example
+- ackend/.env.example
+
