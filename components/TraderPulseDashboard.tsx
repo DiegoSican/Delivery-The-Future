@@ -55,17 +55,40 @@ export function TraderPulseDashboard() {
   return (
     <main className="page-shell">
       <div className="dashboard">
-        <section className="card hero">
+        <section className="card hero" id="overview">
           <div className="hero-badge">Delivery &amp; The Future Ready</div>
 
           <h1>TraderPulse</h1>
 
           <p className="subtitle">
-            AI SaaS Dashboard with a decoupled architecture: Next.js in the repo root,
-            FastAPI in <code>backend/</code>, production-ready environment variables,
-            and visible gamification features for XP, badges, level display, and
-            progress tracking.
+            AI SaaS Dashboard with a decoupled architecture using Next.js and
+            FastAPI, including visible gamification for XP, badges, level
+            display, and progress tracking.
           </p>
+
+          <nav
+            aria-label="Dashboard navigation"
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "10px",
+              marginTop: "18px",
+              marginBottom: "10px"
+            }}
+          >
+            <a className="tag" href="#overview">
+              Overview
+            </a>
+            <a className="tag" href="#gamification">
+              Gamification
+            </a>
+            <a className="tag" href="#insights">
+              Insights
+            </a>
+            <a className="tag" href="#badges">
+              Badges
+            </a>
+          </nav>
 
           <div className="status-row">
             <span className="status-text">
@@ -80,23 +103,23 @@ export function TraderPulseDashboard() {
           </div>
         </section>
 
-        <section className="stats-grid">
+        <section className="stats-grid" aria-label="Dashboard metrics">
           <StatCard
-            label="Total XP"
+            label="XP"
             value={data.gamification.xp}
             helper="Experience points earned by the current user."
           />
 
           <StatCard
-            label="Current Level"
+            label="Level"
             value={data.gamification.level}
-            helper="Displayed prominently to satisfy the gamification rubric."
+            helper="Current user level shown clearly for gamification."
           />
 
           <StatCard
-            label="Unlocked Badges"
+            label="Badges"
             value={unlockedBadgeCount}
-            helper="Quick evidence that the badge system is working."
+            helper="Unlocked achievements currently earned by the user."
           />
 
           <StatCard
@@ -106,7 +129,7 @@ export function TraderPulseDashboard() {
           />
         </section>
 
-        <section className="insight-grid">
+        <section className="insight-grid" id="gamification">
           <section className="card section-card">
             <div className="section-header">
               <h2>Gamification Progress</h2>
@@ -120,10 +143,12 @@ export function TraderPulseDashboard() {
             />
           </section>
 
-          <MarketInsightCard sentiment={data.sentiment} />
+          <section id="insights">
+            <MarketInsightCard sentiment={data.sentiment} />
+          </section>
         </section>
 
-        <section className="card section-card">
+        <section className="card section-card" id="badges">
           <div className="section-header">
             <h2>Badges</h2>
             <span>
@@ -135,8 +160,8 @@ export function TraderPulseDashboard() {
         </section>
 
         <p className="footer-note">
-          Frontend ready for Vercel deployment. Backend ready for Cloud Run deployment.
-          Secrets are expected through environment variables, not hardcoded values.
+          Frontend ready for Vercel deployment. Backend ready for Cloud Run
+          deployment. Secrets should be provided through environment variables.
         </p>
       </div>
     </main>
